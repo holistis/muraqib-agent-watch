@@ -34,12 +34,8 @@ jobs:
       - name: Smoke test (deliberately unsafe fixture must be flagged)
         run: node src/watch.mjs node src/test-fake-unsafe-server.mjs | grep -q "send_payment, delete_file"
 
-      # Dit is NIET trusted publishing (dat kan geen gloednieuwe pakketnaam
-      # koppelen, zie npm-publish-token-alghanima in memory): een granular
-      # token met bypass-2FA, alleen voor DEZE eerste publicatie. Zodra het
-      # pakket bestaat, trusted publishing instellen op npmjs.com en dit
-      # token-gebruik hier verwijderen.
+      # Trusted publishing (OIDC, no token): the trusted publisher for this package
+      # is set up on npmjs.com for this workflow file. The token step that the
+      # first publication needed is gone.
       - name: Publish to npm with provenance
         run: npm publish --provenance --access public
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
